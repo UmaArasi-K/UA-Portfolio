@@ -20,3 +20,6 @@ npm run build && npm run lint
 - `components/ui|layout|sections` small single-purpose components
 - `hooks/` scroll progress, active section, theme
 - `lib/` tiny pure helpers
+
+## License
+MIT (see `LICENSE`). The text, bio and project descriptions in `content/` are personal content; please replace them if you reuse this template.
