@@ -2,7 +2,6 @@ import type { SiteContent } from "./types";
 
 /**
  * Everything on the site is edited here.
- * Alternative pitch / bio wordings live in ./pitchAndBioOptions.ts.
  */
 export const site: SiteContent = {
   name: "Uma Arasi K",
@@ -10,7 +9,6 @@ export const site: SiteContent = {
   pitch:
     "I teach LLMs to colour inside the lines: structured outputs, honest evals, and a cost meter that never lies.",
   bio: "I spent 1.8 years inside an enterprise C#/.NET product at M&S Software India, and built the document ingestion pipeline for an internal RAG assistant along the way. Now I build LLM apps in Python and care a lot about outputs I can check, evaluation sets, and cost tracking. B.E. in Computer Science (Honours, AI/ML).",
-  // Optional: put a photo in /public and set { src, alt, width, height }.
   photo: undefined,
   location: "Bengaluru, India · Remote, or on-site in Bengaluru or Chennai",
   availability: "Available immediately",
@@ -18,7 +16,6 @@ export const site: SiteContent = {
   social: {
     github: "https://github.com/UmaArasi-K",
     linkedin: "https://linkedin.com/in/umaarasi",
-    // Optional: a resume PDF placed in /public (e.g. "/resume.pdf"). Hidden until set.
     resume: undefined,
   },
   nav: [
@@ -96,7 +93,6 @@ export const site: SiteContent = {
   processFootnote: "Remote, any time zone.",
   closingLine: "Send me your smallest task first.",
   seo: {
-    // Override with the NEXT_PUBLIC_SITE_URL environment variable on Vercel.
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ua-portfolio.vercel.app",
     description:
       "Uma Arasi K, freelance front-end developer (React & Next.js) in Bengaluru. Fixed-price tasks, remote in any time zone.",

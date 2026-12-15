@@ -11,10 +11,16 @@ function ProjectArt({ project }: { project: Project }) {
   return (
     <div
       role="img"
-      aria-label={`Illustrated placeholder for ${project.name}`}
-      className="flex h-44 items-end bg-gradient-to-br from-surface-2 to-bg p-4"
+      aria-label={`Illustration of ${project.realm}`}
+      className="relative flex h-44 items-end overflow-hidden bg-gradient-to-br from-surface-2 to-bg p-4"
     >
-      <span className="font-display text-xl text-accent">{project.realm}</span>
+      <svg aria-hidden="true" viewBox="0 0 400 176" preserveAspectRatio="xMidYMax slice" className="absolute inset-0 h-full w-full text-accent">
+        <circle cx="320" cy="44" r="18" fill="currentColor" opacity="0.5" />
+        <path d="M0 176 L0 120 C60 90 110 130 170 100 C230 70 290 120 400 90 L400 176 Z" fill="currentColor" opacity="0.14" />
+        <path d="M0 176 L0 145 C80 125 140 160 220 138 C290 118 340 150 400 135 L400 176 Z" fill="currentColor" opacity="0.22" />
+        <path d="M120 176 V110 L140 90 L160 110 V176 Z" fill="currentColor" opacity="0.35" />
+      </svg>
+      <span className="relative font-display text-xl text-accent">{project.realm}</span>
     </div>
   );
 }

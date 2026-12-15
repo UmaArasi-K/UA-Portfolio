@@ -8,11 +8,11 @@ export type Project = {
   role: string;
   tech: string[];
   result: string;
-  /** Optional extra honest note shown under the result. */
+  /** Extra note shown under the result. */
   note?: string;
   liveUrl?: string;
   repoUrl?: string;
-  /** Path under /public, e.g. "/projects/kso.png". Leave undefined for a placeholder art. */
+  /** Path under /public, e.g. "/projects/kso.png". When omitted, an illustrated scene is shown. */
   screenshot?: { src: string; alt: string; width: number; height: number };
   /** Name of the land this project lives in on the map. */
   realm: string;

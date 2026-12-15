@@ -9,7 +9,7 @@ function PhotoSlot() {
     return <Image src={src} alt={alt} width={width} height={height} className="h-40 w-40 rounded-full object-cover glow-ring" />;
   }
   return (
-    <div role="img" aria-label={`Illustrated portrait placeholder for ${site.name}`} className="glow-ring flex h-40 w-40 items-center justify-center rounded-full bg-surface font-display text-5xl text-accent">
+    <div role="img" aria-label={`Monogram portrait of ${site.name}`} className="glow-ring flex h-40 w-40 items-center justify-center rounded-full bg-surface font-display text-5xl text-accent">
       {getInitials(site.name)}
     </div>
   );
