@@ -1,0 +1,131 @@
+@import "tailwindcss";
+
+/* Colour tokens: dark is the default, light overrides via [data-theme="light"]. */
+:root {
+  --bg: #07090b;
+  --surface: #0f1417;
+  --surface-2: #151c20;
+  --border: #25303a;
+  --text: #ecf1ef;
+  --muted: #a3b0ab;
+  --accent: #34d399;
+  --accent-strong: #6ee7b7;
+  --on-accent: #04130d;
+  --sky-top: #05070d;
+  --sky-bottom: #0c1f1a;
+  --hill-far: #0d2a22;
+  --hill-mid: #0a1f19;
+  --hill-near: #07090b;
+  --glow: rgba(52, 211, 153, 0.35);
+  color-scheme: dark;
+}
+
+[data-theme="light"] {
+  --bg: #f6f8f4;
+  --surface: #ffffff;
+  --surface-2: #eef3ee;
+  --border: #cfdad2;
+  --text: #0f1a15;
+  --muted: #475750;
+  --accent: #047857;
+  --accent-strong: #065f46;
+  --on-accent: #ffffff;
+  --sky-top: #cfe9e0;
+  --sky-bottom: #f6f8f4;
+  --hill-far: #a7d4c0;
+  --hill-mid: #7fbfa4;
+  --hill-near: #f6f8f4;
+  --glow: rgba(4, 120, 87, 0.22);
+  color-scheme: light;
+}
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--border);
+  --color-ink: var(--text);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-on-accent: var(--on-accent);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-display);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  overflow-x: hidden;
+}
+
+:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+/* Soft glow behind cards and badges */
+.glow-ring {
+  box-shadow: 0 0 0 1px var(--border), 0 12px 40px -18px var(--glow);
+}
+
+/* ---- Magical motion (all disabled under prefers-reduced-motion) ---- */
+@keyframes twinkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translate3d(var(--dx, 24px), var(--dy, -60px), 0); opacity: 0; }
+}
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes pulse-orb {
+  0%, 100% { box-shadow: 0 0 10px 2px var(--glow); }
+  50% { box-shadow: 0 0 22px 7px var(--glow); }
+}
+
+.star { animation: twinkle 3.5s ease-in-out infinite; }
+.firefly { animation: drift 7s ease-in-out infinite; }
+.hero-rise { animation: rise-in 0.8s ease-out both; }
+.orb { animation: pulse-orb 3s ease-in-out infinite; }
+
+/* Scroll-linked effects only where the browser supports them */
+@supports (animation-timeline: view()) {
+  .reveal {
+    animation: rise-in linear both;
+    animation-timeline: view();
+    animation-range: entry 0% entry 35%;
+  }
+}
+@supports (animation-timeline: scroll()) {
+  @keyframes hills-far { to { transform: translateY(40px); } }
+  @keyframes hills-mid { to { transform: translateY(80px); } }
+  @keyframes moon-sink { to { transform: translateY(120px); } }
+  .parallax-far { animation: hills-far linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+  .parallax-mid { animation: hills-mid linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+  .parallax-moon { animation: moon-sink linear both; animation-timeline: scroll(root); animation-range: 0 90vh; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .star, .firefly, .hero-rise, .orb, .reveal,
+  .parallax-far, .parallax-mid, .parallax-moon {
+    animation: none !important;
+  }
+  .firefly { display: none; }
+}
