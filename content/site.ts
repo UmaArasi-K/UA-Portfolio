@@ -1,20 +1,16 @@
 import type { SiteContent } from "./types";
 
 /**
- * Everything on the site is edited here. Search for "TODO" to find what is still open.
+ * Everything on the site is edited here.
  * Alternative pitch / bio wordings live in ./pitchAndBioOptions.ts.
  */
 export const site: SiteContent = {
   name: "Uma Arasi K",
-  // TODO: confirm this title. Your brief said "Freelance Front-End Developer (React & Next.js)",
-  // while your pitch is GenAI-focused. Change it here if you prefer.
   title: "Freelance Front-End Developer (React & Next.js)",
-  // TODO: choose a pitch from pitchAndBioOptions.ts (option A is used for now).
   pitch:
     "I teach LLMs to colour inside the lines: structured outputs, honest evals, and a cost meter that never lies.",
-  // TODO: choose a bio from pitchAndBioOptions.ts (option A is used for now).
   bio: "I spent 1.8 years inside an enterprise C#/.NET product at M&S Software India, and built the document ingestion pipeline for an internal RAG assistant along the way. Now I build LLM apps in Python and care a lot about outputs I can check, evaluation sets, and cost tracking. B.E. in Computer Science (Honours, AI/ML).",
-  // TODO: add a photo: put a file in /public and set { src, alt, width, height }.
+  // Optional: put a photo in /public and set { src, alt, width, height }.
   photo: undefined,
   location: "Bengaluru, India · Remote, or on-site in Bengaluru or Chennai",
   availability: "Available immediately",
@@ -22,7 +18,7 @@ export const site: SiteContent = {
   social: {
     github: "https://github.com/UmaArasi-K",
     linkedin: "https://linkedin.com/in/umaarasi",
-    // TODO: add a resume PDF (e.g. "/resume.pdf" placed in /public). Hidden until set.
+    // Optional: a resume PDF placed in /public (e.g. "/resume.pdf"). Hidden until set.
     resume: undefined,
   },
   nav: [
@@ -42,7 +38,6 @@ export const site: SiteContent = {
       result:
         "Topic macro-F1 of 0.97 (urgency 0.76) with 0 invalid outputs, on a held-out split of a 120-ticket hand-labelled set. Prompt-injection tests against 9 attack cases run in CI.",
       repoUrl: "https://github.com/UmaArasi-K/support-ticket-agent",
-      // TODO: add a screenshot (optional).
     },
     {
       realm: "The Whisper Post",
@@ -66,7 +61,6 @@ export const site: SiteContent = {
         "Live and used by observatory staff, with email OTP login, booking notifications and an admin reports dashboard.",
       note: "Kept deliberately plain, as the organisation required. A visual refresh is planned.",
       liveUrl: "https://kso-guesthouse.web.app/",
-      // TODO: add a repo URL if you want to share the code.
     },
     {
       realm: "The Babel Bridge",
@@ -102,7 +96,7 @@ export const site: SiteContent = {
   processFootnote: "Remote, any time zone.",
   closingLine: "Send me your smallest task first.",
   seo: {
-    // TODO: set NEXT_PUBLIC_SITE_URL on Vercel (or replace this) once you have your domain.
+    // Override with the NEXT_PUBLIC_SITE_URL environment variable on Vercel.
     siteUrl: process.env.NEXT_PUBLIC_SITE_URL ?? "https://ua-portfolio.vercel.app",
     description:
       "Uma Arasi K, freelance front-end developer (React & Next.js) in Bengaluru. Fixed-price tasks, remote in any time zone.",
