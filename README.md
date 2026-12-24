@@ -1,9 +1,9 @@
 # Enchanted Portfolio
 
-A mobile-first, single-page portfolio built with Next.js (App Router), TypeScript and Tailwind CSS. Scroll through a small magical land: trailhead, workshop, spell library, map, traveller and lantern gate.
+A mobile-first, single-page portfolio built with Next.js (App Router), TypeScript and Tailwind CSS. Scroll through a small magical land: trailhead, workshop, spell library, traveller and lantern gate.
 
 ## Edit content
-Everything lives in `content/site.ts` (typed by `content/types.ts`). Alternative pitch/bio wordings are in `content/pitchAndBioOptions.ts`.
+Everything lives in `content/site.ts` (typed by `content/types.ts`).
 
 ## Run
 ```bash

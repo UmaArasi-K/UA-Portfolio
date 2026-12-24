@@ -18,6 +18,18 @@ export function Skills() {
           </div>
         ))}
       </div>
+      {site.certifications.map((certification) => (
+        <div key={certification.issuer} className="reveal glow-ring mt-6 rounded-2xl bg-surface p-5">
+          <h3 className="mb-4 font-display text-xl font-semibold">
+            Certifications · {certification.issuer} ({certification.date})
+          </h3>
+          <ul className="flex flex-wrap gap-2">
+            {certification.courses.map((course) => (
+              <Tag key={course} label={course} />
+            ))}
+          </ul>
+        </div>
+      ))}
     </section>
   );
 }

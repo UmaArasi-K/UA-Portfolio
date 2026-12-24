@@ -1,3 +1,3 @@
-export function buildMailtoLink(email: string, subject = "A small task for you"): string {
+export function buildMailtoLink(email: string, subject = "AI Engineer opportunity"): string {
   return `mailto:${email}?subject=${encodeURIComponent(subject)}`;
 }

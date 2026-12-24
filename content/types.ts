@@ -20,7 +20,7 @@ export type Project = {
 
 export type SkillGroup = { title: string; skills: string[] };
 
-export type ProcessStep = { title: string; description: string };
+export type Certification = { issuer: string; date: string; courses: string[] };
 
 export type SocialLinks = { github: string; linkedin: string; resume?: string };
 
@@ -38,8 +38,6 @@ export type SiteContent = {
   nav: NavLink[];
   projects: Project[];
   skillGroups: SkillGroup[];
-  processSteps: ProcessStep[];
-  processFootnote: string;
-  closingLine: string;
+  certifications: Certification[];
   seo: { siteUrl: string; description: string };
 };
