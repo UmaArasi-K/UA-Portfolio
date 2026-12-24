@@ -18,7 +18,7 @@ function PhotoSlot() {
 export function About() {
   return (
     <section id="about" aria-labelledby="about-heading" className="mx-auto max-w-4xl px-5 py-16">
-      <SectionHeading id="about-heading" realm="Fourth realm · The traveller" title="About" />
+      <SectionHeading id="about-heading" realm="Third realm · The traveller" title="About" />
       <div className="reveal flex flex-col items-start gap-8 sm:flex-row sm:items-center">
         <PhotoSlot />
         <p className="max-w-xl text-lg">{site.bio}</p>
