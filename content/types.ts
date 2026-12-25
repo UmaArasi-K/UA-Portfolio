@@ -39,5 +39,19 @@ export type SiteContent = {
   projects: Project[];
   skillGroups: SkillGroup[];
   certifications: Certification[];
+  journey: JourneyEntry[];
+  achievements: Achievement[];
+  languages: LanguageSkill[];
   seo: { siteUrl: string; description: string };
 };
+
+export type JourneyEntry = {
+  period: string;
+  title: string;
+  organisation: string;
+  details: string[];
+};
+
+export type Achievement = { title: string; detail: string };
+
+export type LanguageSkill = { language: string; level: string };
